@@ -242,7 +242,7 @@ section{
 
 .proj-row{
   display:grid;
-  grid-template-columns: 2.2rem 1fr auto auto auto;
+  grid-template-columns: 2.2rem 1fr auto auto;
   align-items:center;
   gap:1.5rem;
   padding:1.4rem 0;
@@ -291,7 +291,10 @@ section{
 }
 .proj-row:hover .proj-tag{ background:#ddddd6; color:var(--ink2); }
 
+/* year sits above the button without pushing it down */
 .proj-year{
+  position:absolute;left:0;right:0;bottom:100%;
+  margin-bottom:.25rem;text-align:center;
   font-family:var(--serif);font-style:italic;
   font-size:.8rem;color:var(--ink3);
   white-space:nowrap;
@@ -299,17 +302,15 @@ section{
 }
 .proj-row:hover .proj-year{ color:var(--ink2); }
 
-.proj-arrow{
-  width:2rem;height:2rem;
-  border:1px solid var(--rule);
-  display:flex;align-items:center;justify-content:center;
-  font-size:.85rem;color:var(--ink3);
-  flex-shrink:0;
-  transition:background .25s, border-color .25s, color .25s, transform .25s;
+.proj-view{
+  font-size:.72rem;letter-spacing:.08em;font-weight:500;
+  padding:.55rem 1rem;
+  border:1px solid var(--rule);color:var(--ink2);
+  white-space:nowrap;
+  transition:background .25s, border-color .25s, color .25s;
 }
-.proj-row:hover .proj-arrow{
-  background:var(--ink);border-color:var(--ink);
-  color:var(--white);transform:rotate(45deg);
+.proj-row:hover .proj-view{
+  background:var(--ink);border-color:var(--ink);color:var(--white);
 }
 
 /* ── ABOUT ── */
@@ -380,24 +381,24 @@ footer{
 }
 .footer-email{
   font-family:var(--serif);font-style:italic;
-  font-size:1.1rem;color:var(--ink2);
+  font-size:1.4rem;color:var(--ink);
   text-decoration:none;
-  border-bottom:1px solid var(--rule);padding-bottom:2px;
+  border-bottom:1px solid var(--ink3);padding-bottom:2px;
   transition:color .2s,border-color .2s;
 }
-.footer-email:hover{color:var(--ink);border-color:var(--ink)}
+.footer-email:hover{border-color:var(--ink)}
 .footer-bottom{
   display:flex;justify-content:space-between;align-items:center;
-  padding-top:2rem;border-top:1px solid var(--rule);
+  padding-top:2rem;border-top:1px solid var(--ink3);
   flex-wrap:wrap;gap:1rem;
 }
 .footer-links{display:flex;gap:2rem}
 .footer-links a{
-  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
-  text-decoration:none;color:var(--ink3);transition:color .2s;
+  font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);
 }
-.footer-links a:hover{color:var(--ink)}
-.footer-copy{font-size:.7rem;color:var(--ink3)}
+.footer-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer-copy{font-size:.78rem;color:var(--ink2)}
 
 /* ── Reading progress ── */
 .progress-bar{
@@ -426,7 +427,6 @@ footer{
   .hero-layout { grid-template-columns: 1fr; gap: 3rem; }
   .hero-image-wrapper { max-width: 320px; margin: 0 auto; aspect-ratio: 1 / 1; }
   .proj-row{ grid-template-columns:2rem 1fr auto auto; gap:1rem; }
-  .proj-year{ display:none; }
   .about-grid{grid-template-columns:1fr;gap:3rem}
   .projects-header{flex-direction:column;align-items:flex-start;gap:1rem}
   footer{padding:3rem 1.5rem 2rem}
@@ -434,6 +434,14 @@ footer{
   .footer-contact-list{align-items:flex-start; margin-top: 0.5rem;}
   .footer-bottom{flex-direction:column;align-items:flex-start}
   .scroll-hint{left:1.5rem}
+}
+
+/* phones: buttons move below the project name */
+@media(max-width:600px){
+  .proj-row{ grid-template-columns:2rem 1fr auto; row-gap:1.7rem; }
+  .proj-body{ grid-column:2 / -1; }
+  .proj-row .ai-btn{ grid-column:2; justify-self:start; }
+  .proj-side{ grid-column:3; }
 }
 
 /* ── AI Features Styles ── */
@@ -582,8 +590,10 @@ button.skill-tag { background: transparent; cursor: none; font-family: inherit; 
         </div>
       </div>
       <button class="ai-btn" onclick="showExplanation(event, 'อบรมหลักสูตรด้านวิทยาการพลังงานสำหรับนักศึกษา รุ่นที่ 9', '5 วันกับ วพศ. รุ่น 9 ผมได้ไปดูงานตั้งแต่โรงไฟฟ้า คลังน้ำมัน ไปจนถึงสายการผลิตกาแฟ ได้ทำงานกลุ่มกับเพื่อนต่างสาขา และได้ฟังเรื่องพลังงานหมุนเวียนจาก Huawei หน้านี้รวมใบเซอร์ ภาพบรรยากาศ และสิ่งที่ได้กลับมา')" data-i18n="explain">💡คำอธิบาย</button>
-      <div class="proj-year">2026</div>
-      <div class="proj-arrow">↗</div>
+      <div class="proj-side">
+        <div class="proj-year">2026</div>
+        <div class="proj-view" data-i18n="viewWork">เข้าดูผลงาน</div>
+      </div>
     </a>
 
     <a href="https://ecuport.vercel.app/" class="proj-row reveal">
@@ -597,8 +607,10 @@ button.skill-tag { background: transparent; cursor: none; font-family: inherit; 
         </div>
       </div>
       <button class="ai-btn" onclick="showExplanation(event, ' BOI STEM หลักสูตร เทคนิคการตรวจวัดสัญญาณเซนเซอร์และการแก้ปัญหา ECU ในยานยนต์สมัยใหม่', 'โครงการนี้เน้นการเรียนรู้ทางเทคนิคการตรวจวัดสัญญาณเซนเซอร์และการแก้ปัญหา ECU ในยานยนต์สมัยใหม่ ผ่านการปฏิบัติจริงและทฤษฎี')" data-i18n="explain">💡 คำอธิบาย</button>
-      <div class="proj-year">2026</div>
-      <div class="proj-arrow">↗</div>
+      <div class="proj-side">
+        <div class="proj-year">2026</div>
+        <div class="proj-view" data-i18n="viewWork">เข้าดูผลงาน</div>
+      </div>
     </a>
 
     <!-- <a href="#" class="proj-row reveal">
@@ -612,8 +624,10 @@ button.skill-tag { background: transparent; cursor: none; font-family: inherit; 
         </div>
       </div>
       <button class="ai-btn" onclick="showExplanation(event, 'Motor Drive System', 'ระบบควบคุมการหมุนของมอเตอร์ไฟฟ้าให้มีความนุ่มนวลและแม่นยำสูง (เทคนิค FOC) ซึ่งเป็นเทคโนโลยีหลักที่อยู่เบื้องหลังการขับเคลื่อนของรถยนต์ไฟฟ้า (EV) และหุ่นยนต์ในโรงงานอุตสาหกรรม')">💡 อธิบายแบบเข้าใจง่าย</button>
-      <div class="proj-year">2023</div>
-      <div class="proj-arrow">↗</div>
+      <div class="proj-side">
+        <div class="proj-year">2023</div>
+        <div class="proj-view" data-i18n="viewWork">เข้าดูผลงาน</div>
+      </div>
     </a>
 
     <a href="#" class="proj-row reveal">
@@ -627,8 +641,10 @@ button.skill-tag { background: transparent; cursor: none; font-family: inherit; 
         </div>
       </div>
       <button class="ai-btn" onclick="showExplanation(event, 'Fault Detection System', 'โปรแกรมที่ใช้ปัญญาประดิษฐ์ (Machine Learning) เข้ามาวิเคราะห์คลื่นสัญญาณความสั่นสะเทือน เพื่อทำนายและแจ้งเตือนความผิดปกติของเครื่องจักรก่อนที่มันจะพัง ช่วยลดค่าซ่อมบำรุงและเวลาที่สูญเสียไปได้มาก')">💡 อธิบายแบบเข้าใจง่าย</button>
-      <div class="proj-year">2023</div>
-      <div class="proj-arrow">↗</div>
+      <div class="proj-side">
+        <div class="proj-year">2023</div>
+        <div class="proj-view" data-i18n="viewWork">เข้าดูผลงาน</div>
+      </div>
     </a> -->
 
   </div>
@@ -776,6 +792,7 @@ const I18N_EN = {
   p2Tag1: 'Sensor Signal Measurement',
   p2Tag2: 'ECU Troubleshooting',
   explain: '💡 Description',
+  viewWork: 'View Work',
   about1: '<strong>Electrical engineering student</strong> interested in renewable energy systems, Power Electronics, Solar panels, EVs and Automation. I enjoy solving complex problems in simple and efficient ways.',
   about2: 'Currently working on the <strong>P2P Energy Market (SUT Dynamic Trading in Smart Grid)</strong> project, building a matching system developed from the BID-SELL mechanism and simulating 5 comparison cases.',
   uni: 'Suranaree University of Technology (SUT)',
