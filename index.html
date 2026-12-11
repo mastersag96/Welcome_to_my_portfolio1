@@ -296,11 +296,10 @@ section{
   position:absolute;left:0;right:0;bottom:100%;
   margin-bottom:.25rem;text-align:center;
   font-family:var(--serif);font-style:italic;
-  font-size:.8rem;color:var(--ink3);
+  font-size:1.2rem;line-height:1.2;color:var(--ink);
   white-space:nowrap;
   transition:color .2s;
 }
-.proj-row:hover .proj-year{ color:var(--ink2); }
 
 .proj-view{
   font-size:.72rem;letter-spacing:.08em;font-weight:500;
@@ -438,7 +437,7 @@ footer{
 
 /* phones: buttons move below the project name */
 @media(max-width:600px){
-  .proj-row{ grid-template-columns:2rem 1fr auto; row-gap:1.7rem; }
+  .proj-row{ grid-template-columns:2rem 1fr auto; row-gap:2rem; }
   .proj-body{ grid-column:2 / -1; }
   .proj-row .ai-btn{ grid-column:2; justify-self:start; }
   .proj-side{ grid-column:3; }
